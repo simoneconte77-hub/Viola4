@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💜 Allenamento Viola</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --viola: #8B5CF6; --viola-light: #A78BFA; --viola-dark: #6D28D9;
+    --viola-pale: #EDE9FE; --viola-soft: #DDD6FE;
+    --accent: #EC4899; --gold: #F59E0B; --green: #10B981;
+    --bg: #FAF5FF; --card: #FFFFFF; --text: #1E1B4B; --text-soft: #6B7280;
+    --radius: 20px;
+    --shadow: 0 8px 32px rgba(139,92,246,0.15);
+    --shadow-hover: 0 16px 48px rgba(139,92,246,0.25);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family:'Nunito',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+  body::before {
+    content:''; position:fixed; inset:0;
+    background:
+      radial-gradient(ellipse 60% 50% at 10% 20%, rgba(167,139,250,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 90% 80%, rgba(236,72,153,0.12) 0%, transparent 70%);
+    pointer-events:none; z-index:0;
+  }
+
+  /* HEADER */
+  header { background:linear-gradient(135deg,var(--viola-dark) 0%,var(--viola) 55%,var(--accent) 100%); padding:20px 24px 16px; text-align:center; position:relative; overflow:hidden; box-shadow:0 4px 24px rgba(109,40,217,0.3); }
+  header::before { content:'💜✨🌸💜✨🌸💜✨🌸💜✨🌸💜✨🌸💜'; position:absolute; top:4px; left:0; right:0; font-size:11px; letter-spacing:6px; opacity:0.3; }
+  header h1 { font-family:'Fredoka One',cursive; font-size:2rem; color:#fff; text-shadow:0 2px 12px rgba(0,0,0,0.2); }
+  header p  { color:rgba(255,255,255,0.85); font-size:0.85rem; font-weight:600; margin-top:2px; }
+
+  /* NAV */
+  nav { display:flex; background:var(--card); border-bottom:2px solid var(--viola-soft); overflow-x:auto; position:sticky; top:0; z-index:100; box-shadow:0 2px 12px rgba(139,92,246,0.1); }
+  nav button { flex:1; min-width:70px; padding:13px 8px 11px; background:none; border:none; border-bottom:3px solid transparent; font-family:'Nunito',sans-serif; font-size:0.72rem; font-weight:800; color:var(--text-soft); cursor:pointer; transition:all 0.2s; display:flex; flex-direction:column; align-items:center; gap:3px; white-space:nowrap; }
+  nav button .nav-icon { font-size:1.25rem; }
+  nav button:hover { color:var(--viola); background:var(--viola-pale); }
+  nav button.active { color:var(--viola-dark); border-bottom-color:var(--viola); background:var(--viola-pale); }
+
+  /* MAIN */
+  main { max-width:520px; margin:0 auto; padding:20px 16px 100px; position:relative; z-index:1; }
+
+  /* PAGES */
+  .page { display:none; animation:fadeUp 0.35s ease; }
+  .page.active { display:block; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  /* CARD */
+  .card { background:var(--card); border-radius:var(--radius); padding:20px; margin-bottom:16px; box-shadow:var(--shadow); border:1.5px solid var(--viola-soft); transition:box-shadow 0.2s; }
+  .card:hover { box-shadow:var(--shadow-hover); }
+  .card-title { font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--viola-dark); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+
+  /* FORM */
+  .form-group { margin-bottom:14px; }
+  .form-label { display:block; font-weight:700; font-size:0.82rem; color:var(--text); margin-bottom:5px; }
+  input[type=text],input[type=date],input[type=number],input[type=color],input[type=url],select {
+    width:100%; padding:11px 14px; border:2px solid var(--viola-soft); border-radius:12px;
+    font-family:'Nunito',sans-serif; font-size:0.9rem; font-weight:600; color:var(--text);
+    background:var(--viola-pale); transition:border-color 0.2s,box-shadow 0.2s; outline:none;
+  }
+  input:focus,select:focus { border-color:var(--viola); box-shadow:0 0 0 3px rgba(139,92,246,0.15); background:#fff; }
+  input[type=color] { height:46px; padding:4px 10px; cursor:pointer; }
+
+  /* RADIO PILLS */
+  .radio-group { display:flex; gap:10px; }
+  .radio-pill { flex:1; text-align:center; }
+  .radio-pill input { display:none; }
+  .radio-pill label { display:block; padding:10px 12px; border-radius:12px; border:2px solid var(--viola-soft); background:var(--viola-pale); font-weight:700; font-size:0.84rem; cursor:pointer; transition:all 0.2s; margin:0; }
+  .radio-pill input:checked + label { background:var(--viola); color:#fff; border-color:var(--viola); box-shadow:0 4px 16px rgba(139,92,246,0.3); }
+  .radio-pill label:hover { border-color:var(--viola); }
+
+  /* BUTTONS */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:14px; border:none; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.88rem; cursor:pointer; transition:all 0.2s; }
+  .btn-primary { background:linear-gradient(135deg,var(--viola),var(--viola-dark)); color:#fff; box-shadow:0 4px 16px rgba(139,92,246,0.35); width:100%; font-size:1rem; padding:14px; margin-top:4px; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(139,92,246,0.45); }
+  .btn-outline { background:transparent; border:2px solid var(--viola); color:var(--viola); font-size:0.82rem; padding:8px 14px; }
+  .btn-outline:hover { background:var(--viola-pale); }
+  .btn-danger { background:#FEE2E2; border:2px solid #FCA5A5; color:#DC2626; font-size:0.82rem; padding:8px 14px; }
+  .btn-danger:hover { background:#FCA5A5; }
+  .btn-sm { padding:6px 12px; font-size:0.76rem; border-radius:10px; }
+
+  /* STATS */
+  .stats-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .stat-card { background:var(--card); border-radius:var(--radius); padding:16px; text-align:center; box-shadow:var(--shadow); border:1.5px solid var(--viola-soft); }
+  .stat-card .stat-icon { font-size:1.8rem; margin-bottom:4px; }
+  .stat-card .stat-value { font-family:'Fredoka One',cursive; font-size:1.8rem; color:var(--viola-dark); line-height:1; }
+  .stat-card .stat-label { font-size:0.72rem; font-weight:700; color:var(--text-soft); margin-top:2px; text-transform:uppercase; letter-spacing:0.5px; }
+
+  /* STREAK HERO */
+  .streak-hero { background:linear-gradient(135deg,var(--viola-dark),var(--accent)); border-radius:var(--radius); padding:20px; text-align:center; color:#fff; margin-bottom:16px; box-shadow:0 8px 32px rgba(139,92,246,0.3); }
+  .streak-hero .streak-fire { font-size:2rem; }
+  .streak-hero .streak-num { font-family:'Fredoka One',cursive; font-size:3.5rem; line-height:1; }
+  .streak-hero .streak-label { font-weight:700; font-size:0.9rem; opacity:0.9; margin-top:2px; }
+
+  /* CHART */
+  .chart-wrap { overflow-x:auto; padding-bottom:8px; }
+  .chart-bars { display:flex; align-items:flex-end; gap:6px; min-height:110px; padding-top:8px; }
+  .chart-bar-wrap { display:flex; flex-direction:column; align-items:center; gap:4px; flex:1; min-width:30px; }
+  .chart-bar { width:100%; border-radius:8px 8px 0 0; background:linear-gradient(180deg,var(--viola-light),var(--viola)); min-height:4px; }
+  .chart-bar-label { font-size:0.6rem; font-weight:700; color:var(--text-soft); text-align:center; }
+
+  /* BADGES */
+  .badges-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .medal { text-align:center; padding:12px 6px; border-radius:14px; background:var(--card); border:2px solid var(--viola-soft); box-shadow:var(--shadow); opacity:0.35; transition:all 0.3s; }
+  .medal.earned { opacity:1; border-color:var(--gold); background:linear-gradient(135deg,#FFF8E7,#FFFBEB); box-shadow:0 4px 16px rgba(245,158,11,0.25); }
+  .medal .medal-icon { font-size:1.6rem; }
+  .medal .medal-label { font-size:0.6rem; font-weight:700; color:var(--text-soft); margin-top:4px; }
+
+  /* HISTORY */
+  .history-item { background:var(--card); border-radius:14px; padding:14px 16px; margin-bottom:10px; border:1.5px solid var(--viola-soft); box-shadow:0 2px 10px rgba(139,92,246,0.08); display:flex; align-items:center; gap:12px; animation:slideIn 0.3s ease; }
+  @keyframes slideIn { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+  .history-icon { width:44px; height:44px; border-radius:12px; background:var(--viola-pale); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0; }
+  .history-info { flex:1; min-width:0; }
+  .history-date { font-weight:800; font-size:0.88rem; color:var(--viola-dark); }
+  .history-detail { font-size:0.78rem; color:var(--text-soft); font-weight:600; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .history-del { width:34px; height:34px; border-radius:10px; background:#FEE2E2; border:1.5px solid #FCA5A5; color:#DC2626; font-size:1rem; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all 0.18s; }
+  .history-del:hover { background:#FCA5A5; transform:scale(1.1); }
+  .badge-pill { display:inline-block; padding:3px 9px; border-radius:20px; font-size:0.72rem; font-weight:700; }
+  .badge-casa { background:#E0F2FE; color:#0369A1; }
+  .badge-istruttore { background:#FCE7F3; color:#BE185D; }
+
+  /* EMPTY */
+  .empty-state { text-align:center; padding:40px 20px; color:var(--text-soft); }
+  .empty-state .empty-icon { font-size:3rem; margin-bottom:12px; }
+  .empty-state p { font-weight:600; font-size:0.9rem; }
+
+  /* EXERCISES */
+  .exercise-lib-row {
+    display:flex; align-items:center; gap:8px;
+    background:var(--viola-pale); border-radius:12px;
+    padding:10px 14px; border:1.5px solid var(--viola-soft);
+    margin-bottom:8px; animation:slideIn 0.2s ease;
+  }
+  .exercise-lib-row .ex-info { flex:1; min-width:0; }
+  .exercise-lib-row .ex-name { font-weight:800; font-size:0.9rem; }
+  .exercise-lib-row .ex-type-badge {
+    display:inline-block; padding:2px 9px; border-radius:20px;
+    font-size:0.68rem; font-weight:800; margin-top:2px;
+  }
+  .badge-reps { background:#E0F2FE; color:#0369A1; }
+  .badge-time { background:#FEF9C3; color:#92400E; }
+  .ex-add-row { display:flex; gap:8px; align-items:flex-end; flex-wrap:wrap; margin-top:4px; }
+  .ex-add-row input[type=text] { flex:1; min-width:120px; }
+  .ex-add-row select { width:auto; flex:0 0 auto; }
+
+  /* Training exercise list */
+  .train-exercise-list { display:flex; flex-direction:column; gap:10px; margin-bottom:4px; }
+  .train-ex-row {
+    background:var(--viola-pale); border-radius:14px;
+    padding:12px 14px; border:1.5px solid var(--viola-soft);
+    animation:slideIn 0.2s ease;
+  }
+  .train-ex-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .train-ex-name { font-weight:800; font-size:0.92rem; flex:1; }
+  .train-ex-inputs { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .train-ex-inputs label { font-size:0.75rem; font-weight:700; color:var(--text-soft); display:block; margin-bottom:3px; }
+  .train-ex-inputs input { padding:9px 12px; font-size:0.88rem; }
+
+  /* Progress exercise selector */
+  .ex-chart-selector {
+    display:flex; gap:8px; align-items:center;
+    margin-bottom:12px; flex-wrap:wrap;
+  }
+  .ex-chart-selector select { flex:1; min-width:120px; }
+  .ex-stat-row { display:flex; gap:8px; margin-bottom:12px; }
+  .ex-stat-pill {
+    flex:1; background:var(--viola-pale); border-radius:14px;
+    padding:10px; text-align:center; border:1.5px solid var(--viola-soft);
+  }
+  .ex-stat-pill .esp-val { font-family:'Fredoka One',cursive; font-size:1.3rem; color:var(--viola-dark); }
+  .ex-stat-pill .esp-lbl { font-size:0.65rem; font-weight:800; color:var(--text-soft); text-transform:uppercase; }
+  .instructor-row { display:flex; align-items:center; gap:10px; background:var(--viola-pale); border-radius:12px; padding:10px 14px; border:1.5px solid var(--viola-soft); animation:slideIn 0.2s ease; }
+  .instructor-row .instructor-name { flex:1; font-weight:700; font-size:0.9rem; }
+  .instructor-add-row { display:flex; gap:8px; }
+  .instructor-add-row input { flex:1; }
+
+  /* WELCOME */
+  .welcome-card { background:linear-gradient(135deg,var(--viola) 0%,var(--accent) 100%); border-radius:var(--radius); padding:24px; color:#fff; margin-bottom:16px; box-shadow:0 8px 32px rgba(139,92,246,0.3); position:relative; overflow:hidden; }
+  .welcome-card::after { content:'💜'; position:absolute; right:20px; top:50%; transform:translateY(-50%); font-size:4rem; opacity:0.12; }
+  .welcome-card h2 { font-family:'Fredoka One',cursive; font-size:1.6rem; margin-bottom:4px; }
+  .welcome-card p { font-size:0.85rem; opacity:0.9; font-weight:600; }
+  .quick-btns { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+  .quick-btn { background:var(--card); border:2px solid var(--viola-soft); border-radius:var(--radius); padding:20px 14px; text-align:center; cursor:pointer; transition:all 0.2s; box-shadow:var(--shadow); }
+  .quick-btn:hover { border-color:var(--viola); transform:translateY(-3px); box-shadow:var(--shadow-hover); }
+  .quick-btn .qb-icon { font-size:2rem; margin-bottom:6px; }
+  .quick-btn .qb-label { font-weight:800; font-size:0.82rem; color:var(--viola-dark); }
+
+  /* SECTION TITLE */
+  .section-title { font-family:'Fredoka One',cursive; font-size:1.45rem; color:var(--viola-dark); margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+
+  /* IO */
+  .io-buttons { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+
+  /* SETTINGS ROWS */
+  .settings-row { display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--viola-soft); }
+  .settings-row:last-child { border-bottom:none; padding-bottom:0; }
+  .settings-row .row-icon { font-size:1.4rem; }
+  .settings-row .row-info { flex:1; }
+  .settings-row .row-title { font-weight:700; font-size:0.88rem; }
+  .settings-row .row-sub { font-size:0.76rem; color:var(--text-soft); font-weight:600; }
+
+  /* ── DAISY PHOTO ── */
+  .daisy-photo-wrap {
+    width:150px; height:150px; border-radius:50%;
+    margin:0 auto 6px; overflow:hidden;
+    border:4px solid var(--viola-soft);
+    box-shadow:0 4px 20px rgba(139,92,246,0.25);
+    background:var(--viola-pale);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .daisy-photo-wrap img {
+    width:100%; height:100%; object-fit:cover;
+    object-position:center top;
+    display:block;
+  }
+  .daisy-photo-wrap .daisy-svg-fallback {
+    width:100%; height:100%;
+  }
+  /* photo preview in settings */
+  .photo-preview {
+    width:90px; height:90px; border-radius:50%;
+    object-fit:cover; object-position:center top;
+    border:3px solid var(--viola-soft);
+    display:none;
+    margin-top:10px;
+    box-shadow:0 4px 16px rgba(139,92,246,0.2);
+  }
+  /* custom file upload button */
+  .upload-btn-wrap { position:relative; display:inline-block; width:100%; }
+  .upload-btn-wrap input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+  .upload-btn-face {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    padding:13px 18px; border-radius:14px;
+    border:2px dashed var(--viola-light);
+    background:var(--viola-pale);
+    font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem;
+    color:var(--viola-dark); cursor:pointer;
+    transition:all 0.2s;
+  }
+  .upload-btn-face:hover { border-color:var(--viola); background:#E9E3FC; }
+  .upload-btn-face .ub-icon { font-size:1.5rem; }
+  .photo-remove-btn {
+    display:none; width:100%; margin-top:8px;
+    padding:9px; border-radius:12px; font-size:0.82rem;
+    background:#FEE2E2; border:2px solid #FCA5A5; color:#DC2626;
+    font-family:'Nunito',sans-serif; font-weight:800; cursor:pointer;
+    transition:all 0.2s;
+  }
+  .photo-remove-btn:hover { background:#FCA5A5; }
+
+  /* DAISY MODAL */
+  #daisy-modal { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; }
+  #daisy-modal.show { display:flex; }
+  .daisy-backdrop { position:absolute; inset:0; background:rgba(109,40,217,0.35); backdrop-filter:blur(6px); animation:fadeUp 0.3s ease; }
+  .daisy-box { position:relative; background:var(--card); border-radius:28px; padding:26px 22px 22px; text-align:center; max-width:320px; width:100%; box-shadow:0 24px 64px rgba(109,40,217,0.3); border:2px solid var(--viola-soft); animation:popIn 0.4s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes popIn { from{opacity:0;transform:scale(0.7) translateY(20px)} to{opacity:1;transform:scale(1) translateY(0)} }
+  .speech-bubble { background:var(--viola-pale); border-radius:18px; padding:12px 16px; margin:10px 0 6px; border:2px solid var(--viola-soft); position:relative; }
+  .speech-bubble::before { content:''; position:absolute; top:-13px; left:50%; transform:translateX(-50%); border:7px solid transparent; border-bottom-color:var(--viola-soft); }
+  .speech-bubble::after  { content:''; position:absolute; top:-10px; left:50%; transform:translateX(-50%); border:6px solid transparent; border-bottom-color:var(--viola-pale); }
+  .speech-text { font-family:'Fredoka One',cursive; font-size:1.05rem; color:var(--viola-dark); line-height:1.4; }
+  .daisy-close { background:var(--viola); color:#fff; border:none; border-radius:14px; padding:11px 28px; font-family:'Fredoka One',cursive; font-size:1rem; cursor:pointer; margin-top:10px; box-shadow:0 4px 16px rgba(139,92,246,0.35); transition:all 0.2s; }
+  .daisy-close:hover { transform:scale(1.05); }
+
+  /* PARTICLES */
+  #particles-container { position:fixed; inset:0; pointer-events:none; z-index:9998; }
+  .particle { position:absolute; font-size:20px; line-height:1; animation:particleFly var(--dur) ease-out forwards; }
+  @keyframes particleFly { 0%{transform:translate(0,0) scale(1);opacity:1} 100%{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0} }
+
+  /* CONFIRM */
+  #confirm-modal, #confirm-single-modal { position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; }
+  #confirm-modal.show, #confirm-single-modal.show { display:flex; }
+  .confirm-box { position:relative; background:var(--card); border-radius:24px; padding:28px; text-align:center; max-width:300px; width:100%; box-shadow:0 24px 64px rgba(0,0,0,0.2); animation:popIn 0.3s cubic-bezier(.34,1.56,.64,1); }
+  .confirm-box h3 { font-family:'Fredoka One',cursive; font-size:1.3rem; margin-bottom:8px; }
+  .confirm-box p { font-size:0.85rem; color:var(--text-soft); margin-bottom:20px; font-weight:600; }
+  .confirm-btns { display:flex; gap:10px; }
+  .confirm-btns button { flex:1; }
+
+  /* TOAST */
+  #toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(80px); background:var(--green); color:#fff; padding:12px 22px; border-radius:14px; font-weight:700; font-size:0.88rem; z-index:9997; transition:transform 0.3s cubic-bezier(.34,1.56,.64,1); box-shadow:0 8px 24px rgba(16,185,129,0.35); white-space:nowrap; }
+  #toast.show { transform:translateX(-50%) translateY(0); }
+
+  ::-webkit-scrollbar{width:6px;height:6px}
+  ::-webkit-scrollbar-track{background:var(--viola-pale);border-radius:3px}
+  ::-webkit-scrollbar-thumb{background:var(--viola-light);border-radius:3px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>💜 Allenamento Viola</h1>
+  <p id="header-subtitle">Il tuo spazio fitness personale</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home')" id="nav-home"><span class="nav-icon">🌸</span>Home</button>
+  <button onclick="showPage('training')" id="nav-training"><span class="nav-icon">💫</span>Allenati</button>
+  <button onclick="showPage('progress')" id="nav-progress"><span class="nav-icon">⭐</span>Progressi</button>
+  <button onclick="showPage('history')" id="nav-history"><span class="nav-icon">📖</span>Storico</button>
+  <button onclick="showPage('settings')" id="nav-settings"><span class="nav-icon">🎀</span>Impostazioni</button>
+</nav>
+
+<main>
+
+  <!-- HOME -->
+  <div id="page-home" class="page active">
+    <div class="welcome-card">
+      <h2 id="welcome-name">Ciao Viola! 👋</h2>
+      <p id="welcome-sub">Pronta ad allenarti oggi?</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">✨</div><div class="stat-value" id="home-streak">0</div><div class="stat-label">Giorni streak</div></div>
+      <div class="stat-card"><div class="stat-icon">💖</div><div class="stat-value" id="home-total">0</div><div class="stat-label">Allenamenti</div></div>
+    </div>
+    <div class="quick-btns">
+      <div class="quick-btn" onclick="showPage('training')"><div class="qb-icon">🏠</div><div class="qb-label">Allena a casa</div></div>
+      <div class="quick-btn" onclick="showPage('training')"><div class="qb-icon">🌟</div><div class="qb-label">Con istruttore</div></div>
+      <div class="quick-btn" onclick="showPage('progress')"><div class="qb-icon">🌈</div><div class="qb-label">Progressi</div></div>
+      <div class="quick-btn" onclick="showPage('history')"><div class="qb-icon">📖</div><div class="qb-label">Storico</div></div>
+    </div>
+    <div id="home-last-card" class="card" style="display:none">
+      <div class="card-title">🌸 Ultimo allenamento</div>
+      <div id="home-last-detail"></div>
+    </div>
+  </div>
+
+  <!-- TRAINING -->
+  <div id="page-training" class="page">
+    <div class="section-title">💫 Nuovo Allenamento</div>
+    <div class="card">
+      <div class="form-group">
+        <span class="form-label">🌸 Data allenamento</span>
+        <input type="date" id="train-date">
+      </div>
+      <div class="form-group">
+        <span class="form-label">🌟 Tipo di allenamento</span>
+        <div class="radio-group">
+          <div class="radio-pill"><input type="radio" name="train-type" id="type-casa" value="casa" checked onchange="toggleTrainType()"><label for="type-casa">🏠 A casa</label></div>
+          <div class="radio-pill"><input type="radio" name="train-type" id="type-istruttore" value="istruttore" onchange="toggleTrainType()"><label for="type-istruttore">✨ Con istruttore</label></div>
+        </div>
+      </div>
+      <div id="casa-fields">
+        <div class="form-group">
+          <span class="form-label">🌀 Seleziona esercizi</span>
+          <select id="train-ex-select" onchange="addTrainExercise()">
+            <option value="">-- Aggiungi esercizio --</option>
+          </select>
+          <div style="font-size:0.74rem;color:var(--text-soft);margin-top:5px;font-weight:600;">🌸 Gestisci esercizi nelle Impostazioni</div>
+        </div>
+        <div class="train-exercise-list" id="train-exercise-list"></div>
+      </div>
+      <div id="istruttore-fields" style="display:none">
+        <div class="form-group">
+          <span class="form-label">✨ Seleziona istruttore</span>
+          <select id="train-instructor-select"><option value="">-- Scegli un istruttore --</option></select>
+          <div style="font-size:0.74rem;color:var(--text-soft);margin-top:5px;font-weight:600;">🌸 Aggiungi istruttori nelle Impostazioni</div>
+        </div>
+      </div>
+      <div class="form-group"><span class="form-label">🌷 Note (opzionale)</span><input type="text" id="train-note" placeholder="Come ti senti oggi?"></div>
+      <button class="btn btn-primary" onclick="saveTraining()">🌸 Salva allenamento</button>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div id="page-progress" class="page">
+    <div class="section-title">⭐ I tuoi progressi</div>
+    <div class="streak-hero"><div class="streak-fire">✨</div><div class="streak-num" id="prog-streak">0</div><div class="streak-label">Giorni consecutivi attuale</div></div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-icon">💖</div><div class="stat-value" id="prog-total">0</div><div class="stat-label">Totale sessioni</div></div>
+      <div class="stat-card"><div class="stat-icon">🌟</div><div class="stat-value" id="prog-best">0</div><div class="stat-label">Record streak</div></div>
+      <div class="stat-card"><div class="stat-icon">🌸</div><div class="stat-value" id="prog-this-week">0</div><div class="stat-label">Questa settimana</div></div>
+      <div class="stat-card"><div class="stat-icon">💫</div><div class="stat-value" id="prog-ex-count">0</div><div class="stat-label">Esercizi diversi</div></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📈 Grafico per esercizio</div>
+      <div class="ex-chart-selector">
+        <select id="prog-ex-select" onchange="renderExerciseChart()">
+          <option value="">-- Scegli esercizio --</option>
+        </select>
+      </div>
+      <div class="ex-stat-row" id="ex-stat-row" style="display:none">
+        <div class="ex-stat-pill"><div class="esp-val" id="ex-stat-sessions">0</div><div class="esp-lbl">Sessioni</div></div>
+        <div class="ex-stat-pill"><div class="esp-val" id="ex-stat-best">0</div><div class="esp-lbl" id="ex-stat-best-lbl">Record</div></div>
+        <div class="ex-stat-pill"><div class="esp-val" id="ex-stat-avg">0</div><div class="esp-lbl" id="ex-stat-avg-lbl">Media</div></div>
+      </div>
+      <div class="chart-wrap"><div class="chart-bars" id="abs-chart"></div></div>
+    </div>
+    <div class="card"><div class="card-title">🌺 Le tue medaglie</div><div class="badges-grid" id="badges-grid"></div></div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="page-history" class="page">
+    <div class="section-title">📖 Storico</div>
+    <div class="io-buttons">
+      <button class="btn btn-outline" onclick="exportData()">🌸 Esporta</button>
+      <button class="btn btn-outline" onclick="document.getElementById('import-file').click()">🌷 Importa</button>
+      <button class="btn btn-danger" onclick="showConfirmDelete()">🍂 Cancella tutto</button>
+      <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+    </div>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="page-settings" class="page">
+    <div class="section-title">🎀 Impostazioni</div>
+
+    <div class="card">
+      <div class="card-title">🌸 Preferenze</div>
+      <div class="form-group"><span class="form-label">💜 Colore preferito</span><input type="color" id="set-color" value="#8B5CF6"></div>
+      <div class="form-group"><span class="form-label">🐶 Nome del cane</span><input type="text" id="set-dog" placeholder="es. Daisy"></div>
+      <div class="form-group"><span class="form-label">🌸 Fiore preferito</span><input type="text" id="set-flower" placeholder="es. Margherita"></div>
+      <button class="btn btn-primary" onclick="saveSettings()">🌸 Salva preferenze</button>
+    </div>
+
+    <!-- FOTO DAISY -->
+    <div class="card">
+      <div class="card-title">🌷 Foto di Daisy</div>
+      <div class="form-group">
+        <!-- Circular preview -->
+        <div style="text-align:center;margin-bottom:12px">
+          <img id="photo-preview" class="photo-preview" alt="Anteprima Daisy">
+        </div>
+        <!-- File picker -->
+        <div class="upload-btn-wrap">
+          <input type="file" id="set-photo-file" accept="image/*" onchange="handlePhotoFile(event)">
+          <div class="upload-btn-face" id="upload-btn-face">
+            <span class="ub-icon">🐶</span>
+            <span id="upload-btn-text">Scegli foto dalla galleria</span>
+          </div>
+        </div>
+        <button class="photo-remove-btn" id="photo-remove-btn" onclick="removePhoto()">🍂 Rimuovi foto</button>
+        <div style="font-size:0.72rem;color:var(--text-soft);font-weight:600;margin-top:8px;text-align:center;">
+          Se non scegli nessuna foto viene mostrato il disegno 🎨
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">💪 I tuoi esercizi</div>
+      <div id="exercise-lib-list"></div>
+      <div class="ex-add-row">
+        <input type="text" id="new-ex-name" placeholder="Nome esercizio..." maxlength="40"
+               onkeydown="if(event.key==='Enter')addExercise()">
+        <select id="new-ex-type">
+          <option value="reps">Serie × Rip.</option>
+          <option value="time">⏱ Tempo</option>
+        </select>
+        <button class="btn btn-outline" onclick="addExercise()">🌸 Aggiungi</button>
+      </div>
+      <div style="font-size:0.72rem;color:var(--text-soft);font-weight:600;margin-top:8px;">
+        💡 <b>Serie × Rip.</b> per es. addominali (3 serie da 20) · <b>Tempo</b> per es. plank (1 min)
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ I tuoi istruttori</div>
+      <div class="instructor-list" id="instructor-list"></div>
+      <div class="instructor-add-row">
+        <input type="text" id="new-instructor-input" placeholder="Nome istruttore..." maxlength="40"
+               onkeydown="if(event.key==='Enter')addInstructor()">
+        <button class="btn btn-outline" onclick="addInstructor()">🌸 Aggiungi</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌟 Info app</div>
+      <div class="settings-row">
+        <span class="row-icon">💜</span>
+        <div class="row-info"><div class="row-title">Allenamento Viola</div><div class="row-sub">Versione 2.1 — Fatto con ❤️ da mamma e papà</div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- DAISY MODAL -->
+<div id="daisy-modal">
+  <div class="daisy-backdrop" onclick="closeDaisy()"></div>
+  <div class="daisy-box">
+
+    <!-- Photo container: shows real photo OR SVG fallback -->
+    <div class="daisy-photo-wrap" id="daisy-photo-wrap">
+      <!-- JS will insert either <img> or SVG here -->
+    </div>
+
+    <div style="font-size:0.78rem;color:var(--text-soft);font-weight:700;margin-bottom:2px" id="daisy-dog-name">— Daisy 🐶</div>
+    <div class="speech-bubble"><div class="speech-text" id="daisy-phrase">Brava Viola!</div></div>
+    <button class="daisy-close" onclick="closeDaisy()">Grazie! 🌸</button>
+  </div>
+</div>
+
+<!-- PARTICLES -->
+<div id="particles-container"></div>
+
+<!-- CONFIRM DELETE ALL -->
+<div id="confirm-modal">
+  <div class="daisy-backdrop" onclick="closeConfirm()"></div>
+  <div class="confirm-box">
+    <h3>🍂 Sei sicura?</h3>
+    <p>Questo cancellerà tutti i tuoi allenamenti. Non è reversibile!</p>
+    <div class="confirm-btns">
+      <button class="btn btn-outline" onclick="closeConfirm()">Annulla</button>
+      <button class="btn btn-danger" onclick="confirmDelete()">Cancella</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE SINGLE SESSION -->
+<div id="confirm-single-modal">
+  <div class="daisy-backdrop" onclick="closeConfirmSingle()"></div>
+  <div class="confirm-box">
+    <h3>🍂 Cancella sessione?</h3>
+    <p id="confirm-single-text">Vuoi cancellare questo allenamento?</p>
+    <div class="confirm-btns">
+      <button class="btn btn-outline" onclick="closeConfirmSingle()">Annulla</button>
+      <button class="btn btn-danger" onclick="confirmDeleteSingle()">Cancella</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast">✅ Salvato!</div>
+
+<script>
+// ── SVG FALLBACK (inline, no external request needed) ────────────
+const DAISY_SVG = `<svg class="daisy-svg-fallback" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lg-body" cx="45%" cy="35%" r="60%"><stop offset="0%" stop-color="#DBA96A"/><stop offset="55%" stop-color="#B8844A"/><stop offset="100%" stop-color="#8C5E2A"/></radialGradient>
+    <radialGradient id="lg-white" cx="50%" cy="35%" r="55%"><stop offset="0%" stop-color="#FDFAF6"/><stop offset="100%" stop-color="#E8DDD0"/></radialGradient>
+    <radialGradient id="lg-ear" cx="50%" cy="25%" r="65%"><stop offset="0%" stop-color="#C9904E"/><stop offset="100%" stop-color="#7A4E20"/></radialGradient>
+    <radialGradient id="lg-nose" cx="38%" cy="30%" r="60%"><stop offset="0%" stop-color="#3C2410"/><stop offset="100%" stop-color="#100800"/></radialGradient>
+    <radialGradient id="lg-iris" cx="35%" cy="30%" r="60%"><stop offset="0%" stop-color="#7A5028"/><stop offset="100%" stop-color="#2A1005"/></radialGradient>
+    <filter id="curl" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.75 0.65" numOctaves="4" seed="7" result="turb"/><feDisplacementMap in="SourceGraphic" in2="turb" scale="4.5" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="curlH" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9 0.8" numOctaves="5" seed="12" result="turb"/><feDisplacementMap in="SourceGraphic" in2="turb" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="ds"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#00000028"/></filter>
+  </defs>
+  <ellipse cx="120" cy="170" rx="70" ry="52" fill="url(#lg-body)" filter="url(#curl)"/>
+  <ellipse cx="120" cy="168" rx="32" ry="36" fill="url(#lg-white)" filter="url(#curl)" opacity="0.88"/>
+  <circle cx="86" cy="158" r="20" fill="#C48848" filter="url(#curlH)" opacity="0.65"/>
+  <circle cx="156" cy="158" r="20" fill="#C48848" filter="url(#curlH)" opacity="0.65"/>
+  <ellipse cx="94" cy="206" rx="18" ry="12" fill="#B07838" filter="url(#curl)"/>
+  <ellipse cx="146" cy="206" rx="18" ry="12" fill="#B07838" filter="url(#curl)"/>
+  <ellipse cx="94" cy="211" rx="14" ry="8" fill="url(#lg-white)" opacity="0.82" filter="url(#curl)"/>
+  <ellipse cx="146" cy="211" rx="14" ry="8" fill="url(#lg-white)" opacity="0.82" filter="url(#curl)"/>
+  <ellipse cx="76" cy="112" rx="24" ry="38" fill="url(#lg-ear)" filter="url(#curlH)" transform="rotate(-14 76 112)"/>
+  <ellipse cx="164" cy="112" rx="24" ry="38" fill="url(#lg-ear)" filter="url(#curlH)" transform="rotate(14 164 112)"/>
+  <circle cx="120" cy="102" r="54" fill="url(#lg-body)" filter="url(#ds)"/>
+  <circle cx="96" cy="63" r="22" fill="#D4A05C" filter="url(#curlH)"/>
+  <circle cx="120" cy="55" r="21" fill="#DDB068" filter="url(#curlH)"/>
+  <circle cx="144" cy="63" r="22" fill="#D4A05C" filter="url(#curlH)"/>
+  <circle cx="82" cy="78" r="17" fill="#C49048" filter="url(#curl)" opacity="0.8"/>
+  <circle cx="158" cy="78" r="17" fill="#C49048" filter="url(#curl)" opacity="0.8"/>
+  <ellipse cx="120" cy="85" rx="16" ry="22" fill="url(#lg-white)" opacity="0.68" filter="url(#curl)"/>
+  <ellipse cx="104" cy="87" rx="13" ry="5.5" fill="#8C6030" opacity="0.62" transform="rotate(-10 104 87)"/>
+  <ellipse cx="136" cy="87" rx="13" ry="5.5" fill="#8C6030" opacity="0.62" transform="rotate(10 136 87)"/>
+  <ellipse cx="104" cy="101" rx="13" ry="12" fill="#1A0800"/>
+  <ellipse cx="136" cy="101" rx="13" ry="12" fill="#1A0800"/>
+  <circle cx="104" cy="101" r="10" fill="url(#lg-iris)"/>
+  <circle cx="136" cy="101" r="10" fill="url(#lg-iris)"/>
+  <circle cx="104" cy="101" r="6.5" fill="#080300"/>
+  <circle cx="136" cy="101" r="6.5" fill="#080300"/>
+  <circle cx="108" cy="97.5" r="3" fill="white" opacity="0.94"/>
+  <circle cx="140" cy="97.5" r="3" fill="white" opacity="0.94"/>
+  <circle cx="101" cy="105" r="1.4" fill="white" opacity="0.5"/>
+  <circle cx="133" cy="105" r="1.4" fill="white" opacity="0.5"/>
+  <ellipse cx="104" cy="101" rx="13" ry="12" fill="none" stroke="#0D0500" stroke-width="1.5"/>
+  <ellipse cx="136" cy="101" rx="13" ry="12" fill="none" stroke="#0D0500" stroke-width="1.5"/>
+  <ellipse cx="120" cy="120" rx="30" ry="22" fill="url(#lg-white)" filter="url(#curl)" opacity="0.9"/>
+  <ellipse cx="120" cy="114" rx="14" ry="10" fill="url(#lg-nose)"/>
+  <ellipse cx="116" cy="111" rx="6" ry="3.5" fill="#5C3A18" opacity="0.45"/>
+  <line x1="120" y1="114" x2="120" y2="122" stroke="#0D0500" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M 107 124 Q 120 133 133 124" stroke="#7A4020" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="120" cy="131" rx="9" ry="7" fill="#E87070"/>
+  <ellipse cx="120" cy="133" rx="9" ry="5.5" fill="#D45858"/>
+  <line x1="120" y1="125" x2="120" y2="136" stroke="#BC3C3C" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="84" y="143" width="72" height="14" rx="7" fill="#6D28D9"/>
+  <rect x="84" y="143" width="72" height="6" rx="4" fill="#8B5CF6" opacity="0.65"/>
+  <circle cx="120" cy="157" r="8" fill="#F59E0B"/>
+  <circle cx="120" cy="157" r="5" fill="#FBBF24"/>
+  <text x="120" y="161" font-family="Arial" font-size="6.5" text-anchor="middle" fill="#7C2D12" font-weight="bold">D</text>
+  <path d="M 103 63 C 94 52 82 55 84 64 C 86 72 98 67 103 63 Z" fill="#EC4899"/>
+  <path d="M 137 63 C 146 52 158 55 156 64 C 154 72 142 67 137 63 Z" fill="#EC4899"/>
+  <circle cx="120" cy="63" r="8.5" fill="#F472B6"/>
+  <circle cx="120" cy="63" r="5" fill="#EC4899"/>
+</svg>`;
+
+// ── PHRASES ──────────────────────────────────────────────────────
+const PHRASES = [
+  "Brava Viola!","Forza Viola!","Grandissima Viola!","Sei fortissima Viola!",
+  "Continua così Viola!","Fantastica Viola!","Che energia Viola!","Super Viola!",
+  "Dai Viola!","Non mollare Viola!","Sei una campionessa Viola!","Orgogliosa di te Viola!",
+  "Ottimo lavoro Viola!","Spettacolare Viola!","Che grinta Viola!","Vai così Viola!",
+  "Sei incredibile Viola!","Bravissima Viola!","Sempre meglio Viola!","Grande impegno Viola!",
+  "Top Viola!","Che forza Viola!","Sei determinata Viola!","Continua a spaccare Viola!",
+  "Sei una macchina Viola!","Che progresso Viola!","Avanti tutta Viola!","Sei una star Viola!",
+  "Energia pura Viola!","Non ti fermi mai Viola!","Che carattere Viola!","Sempre più forte Viola!",
+  "Impressionante Viola!","Che passo Viola!","Sei un esempio Viola!","Brava davvero Viola!",
+  "Che costanza Viola!","Sei speciale Viola!","Avanti così Viola!","Orgoglio Viola!",
+  "Che miglioramento Viola!","Sei potentissima Viola!","Continua a crescere Viola!",
+  "Che risultato Viola!","Sei fantastica Viola!","Che determinazione Viola!",
+  "Sempre sul pezzo Viola!","Non ti batte nessuno Viola!","Che disciplina Viola!",
+  "Sei al top Viola!","Energia al massimo Viola!","Che concentrazione Viola!",
+  "Sei super Viola!","Che performance Viola!","Sei unstoppable Viola!","Che volontà Viola!",
+  "Sei fortissima davvero Viola!","Che lavoro Viola!","Sempre avanti Viola!","Che impegno Viola!",
+  "Sei una leader Viola!","Che motivazione Viola!","Sei brillante Viola!","Che sprint Viola!",
+  "Sei una tigre Viola!","Che energia positiva Viola!","Sei fortissima dentro Viola!",
+  "Che crescita Viola!","Sei incredibile davvero Viola!","Che potenza Viola!",
+  "Non ti ferma nessuno Viola!","Che carattere forte Viola!","Sei una campionessa vera Viola!",
+  "Che determinazione pazzesca Viola!","Sempre più in alto Viola!","Che grinta da paura Viola!",
+  "Sei imbattibile Viola!","Che concentrazione top Viola!","Sei una forza della natura Viola!",
+  "Che energia incredibile Viola!","Continua a volare Viola!","Che resistenza Viola!",
+  "Sei super determinata Viola!","Che allenamento Viola!","Sei una leggenda Viola!",
+  "Che spirito Viola!","Sei un razzo Viola!","Che cuore Viola!","Sei fantastica davvero Viola!",
+  "Che passo avanti Viola!","Sempre più forte Viola!","Sei straordinaria Viola!",
+  "Che risultato top Viola!","Sei imbattibile davvero Viola!","Che allenamento spettacolo Viola!",
+  "Sei una campionessa nata Viola!","Che energia da urlo Viola!","Sei la migliore Viola!"
+];
+
+const BADGES_DEF = [
+  {id:'b1', icon:'🌱',label:'1° allena', req:s=>s.total>=1},
+  {id:'b5', icon:'🌷',label:'5 allena',  req:s=>s.total>=5},
+  {id:'b10',icon:'🌸',label:'10 allena', req:s=>s.total>=10},
+  {id:'b25',icon:'🌺',label:'25 allena', req:s=>s.total>=25},
+  {id:'s3', icon:'✨',label:'3 streak',  req:s=>s.bestStreak>=3},
+  {id:'s7', icon:'💫',label:'7 streak',  req:s=>s.bestStreak>=7},
+  {id:'s14',icon:'⭐',label:'14 streak', req:s=>s.bestStreak>=14},
+  {id:'s30',icon:'🌟',label:'30 streak', req:s=>s.bestStreak>=30},
+];
+
+// ── STORAGE ───────────────────────────────────────────────────────
+function load(key,def){try{const v=localStorage.getItem(key);return v!==null?JSON.parse(v):def}catch{return def}}
+function save(key,val){try{localStorage.setItem(key,JSON.stringify(val))}catch(e){console.warn(e)}}
+
+let trainings   = load('viola_trainings',[]);
+let instructors = load('viola_instructors',['Sara']);
+let settings    = load('viola_settings',{color:'#8B5CF6',dog:'Daisy',flower:'Margherita',photo:''});
+// exercises: [{id, name, measureType:'reps'|'time'}]
+let exercises   = load('viola_exercises',[
+  {id:1, name:'Addominali', measureType:'reps'},
+  {id:2, name:'Plank',      measureType:'time'},
+]);
+
+// ── INIT ──────────────────────────────────────────────────────────
+function init(){
+  const t=new Date(), pad=n=>String(n).padStart(2,'0');
+  document.getElementById('train-date').value=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+  applySettings();
+  renderExerciseLibList();
+  populateTrainExSelect();
+  renderInstructorList();
+  populateInstructorSelect();
+  refreshAll();
+  updateDaisyPhoto();
+}
+
+// ── SETTINGS ──────────────────────────────────────────────────────
+function applySettings(){
+  document.documentElement.style.setProperty('--viola',settings.color||'#8B5CF6');
+  document.getElementById('set-color').value =settings.color||'#8B5CF6';
+  document.getElementById('set-dog').value   =settings.dog||'';
+  document.getElementById('set-flower').value=settings.flower||'';
+  const dog=settings.dog||'Daisy';
+  document.getElementById('daisy-dog-name').textContent=`— ${dog} 🐶`;
+  document.getElementById('header-subtitle').textContent=
+    settings.flower?`🌸 ${settings.flower} • Il tuo spazio fitness`:'Il tuo spazio fitness personale';
+  updatePhotoUI();
+}
+
+function saveSettings(){
+  settings.color =document.getElementById('set-color').value;
+  settings.dog   =document.getElementById('set-dog').value.trim()||'Daisy';
+  settings.flower=document.getElementById('set-flower').value.trim();
+  save('viola_settings',settings);
+  applySettings();
+  showToast('🌸 Preferenze salvate!');
+}
+
+function handlePhotoFile(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  // Resize & convert to base64 via canvas to keep localStorage small
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      // Resize to max 400×400
+      const MAX=400;
+      let w=img.width,h=img.height;
+      if(w>h){if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}}
+      else{if(h>MAX){w=Math.round(w*MAX/h);h=MAX;}}
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      const b64=canvas.toDataURL('image/jpeg',0.82);
+      settings.photo=b64;
+      save('viola_settings',settings);
+      updateDaisyPhoto();
+      updatePhotoUI();
+      showToast('🌷 Foto salvata!');
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto(){
+  settings.photo='';
+  save('viola_settings',settings);
+  updateDaisyPhoto();
+  updatePhotoUI();
+  document.getElementById('set-photo-file').value='';
+  showToast('🌸 Foto rimossa, uso il disegno');
+}
+
+function updatePhotoUI(){
+  const prev=document.getElementById('photo-preview');
+  const removeBtn=document.getElementById('photo-remove-btn');
+  const btnText=document.getElementById('upload-btn-text');
+  if(settings.photo){
+    prev.src=settings.photo;
+    prev.style.display='block';
+    removeBtn.style.display='block';
+    btnText.textContent='Cambia foto dalla galleria';
+  } else {
+    prev.style.display='none';
+    removeBtn.style.display='none';
+    btnText.textContent='Scegli foto dalla galleria';
+  }
+}
+
+function updateDaisyPhoto(){
+  const wrap=document.getElementById('daisy-photo-wrap');
+  if(settings.photo){
+    wrap.innerHTML=`<img src="${escAttr(settings.photo)}" alt="Daisy" onerror="this.parentNode.innerHTML=window.DAISY_SVG">`;
+  } else {
+    wrap.innerHTML=DAISY_SVG;
+  }
+}
+
+// ── INSTRUCTORS ───────────────────────────────────────────────────
+function renderInstructorList(){
+  const list=document.getElementById('instructor-list');
+  if(!instructors.length){
+    list.innerHTML='<div style="font-size:0.82rem;color:var(--text-soft);font-weight:600;padding:6px 0 10px">Nessun istruttore. Aggiungine uno qui sotto 👇</div>';
+    return;
+  }
+  list.innerHTML=instructors.map((name,i)=>`
+    <div class="instructor-row">
+      <span style="font-size:1.2rem">👩‍🏫</span>
+      <span class="instructor-name">${escHtml(name)}</span>
+      <button class="btn btn-danger btn-sm" onclick="removeInstructor(${i})" title="Rimuovi">✕</button>
+    </div>`).join('');
+}
+
+function addInstructor(){
+  const inp=document.getElementById('new-instructor-input');
+  const name=inp.value.trim();
+  if(!name){showToast('⚠️ Inserisci un nome!','#F59E0B');return;}
+  if(instructors.includes(name)){showToast('⚠️ Già presente!','#F59E0B');return;}
+  instructors.push(name);
+  save('viola_instructors',instructors);
+  inp.value='';
+  renderInstructorList();
+  populateInstructorSelect();
+  showToast(`🌸 ${name} aggiunto/a!`);
+}
+
+function removeInstructor(i){
+  const removed=instructors[i];
+  instructors.splice(i,1);
+  save('viola_instructors',instructors);
+  renderInstructorList();
+  populateInstructorSelect();
+  showToast(`🍂 ${removed} rimosso/a`,'#6B7280');
+}
+
+function populateInstructorSelect(){
+  const sel=document.getElementById('train-instructor-select');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">-- Scegli un istruttore --</option>';
+  instructors.forEach(name=>{
+    const opt=document.createElement('option');
+    opt.value=name;opt.textContent=name;sel.appendChild(opt);
+  });
+  if(instructors.includes(cur))sel.value=cur;
+}
+
+// ── EXERCISES LIBRARY ─────────────────────────────────────────────
+function renderExerciseLibList(){
+  const el=document.getElementById('exercise-lib-list');
+  if(!exercises.length){
+    el.innerHTML='<div style="font-size:0.82rem;color:var(--text-soft);font-weight:600;padding:6px 0 10px">Nessun esercizio. Aggiungine uno! 👇</div>';
+    return;
+  }
+  el.innerHTML=exercises.map((ex,i)=>{
+    const badge=ex.measureType==='time'
+      ?`<span class="ex-type-badge badge-time">⏱ Tempo</span>`
+      :`<span class="ex-type-badge badge-reps">🔁 Serie × Rip.</span>`;
+    return `<div class="exercise-lib-row">
+      <div class="ex-info">
+        <div class="ex-name">${escHtml(ex.name)}</div>
+        <div>${badge}</div>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="removeExercise(${i})">✕</button>
+    </div>`;
+  }).join('');
+}
+
+function addExercise(){
+  const nameEl=document.getElementById('new-ex-name');
+  const name=nameEl.value.trim();
+  const measureType=document.getElementById('new-ex-type').value;
+  if(!name){showToast('⚠️ Inserisci un nome!','#F59E0B');return;}
+  if(exercises.find(e=>e.name.toLowerCase()===name.toLowerCase())){showToast('⚠️ Già presente!','#F59E0B');return;}
+  exercises.push({id:Date.now(), name, measureType});
+  save('viola_exercises',exercises);
+  nameEl.value='';
+  renderExerciseLibList();
+  populateTrainExSelect();
+  populateProgressExSelect();
+  showToast(`🌸 ${name} aggiunto!`);
+}
+
+function removeExercise(i){
+  const removed=exercises[i];
+  exercises.splice(i,1);
+  save('viola_exercises',exercises);
+  renderExerciseLibList();
+  populateTrainExSelect();
+  populateProgressExSelect();
+  showToast(`🍂 ${removed.name} rimosso`,'#6B7280');
+}
+
+// ── TRAINING EXERCISE SELECTOR ────────────────────────────────────
+// Tracks selected exercises for current session: [{exId, name, measureType}]
+let sessionExercises=[];
+
+function populateTrainExSelect(){
+  const sel=document.getElementById('train-ex-select');
+  sel.innerHTML='<option value="">-- Aggiungi esercizio --</option>';
+  exercises.forEach(ex=>{
+    const opt=document.createElement('option');
+    opt.value=ex.id; opt.textContent=ex.name+(ex.measureType==='time'?' ⏱':'');
+    sel.appendChild(opt);
+  });
+}
+
+function addTrainExercise(){
+  const sel=document.getElementById('train-ex-select');
+  const id=Number(sel.value);
+  if(!id)return;
+  sel.value='';
+  const ex=exercises.find(e=>e.id===id);
+  if(!ex)return;
+  if(sessionExercises.find(s=>s.exId===id)){showToast('⚠️ Già aggiunto!','#F59E0B');return;}
+  sessionExercises.push({exId:id, name:ex.name, measureType:ex.measureType});
+  renderTrainExerciseList();
+}
+
+function removeTrainExercise(exId){
+  sessionExercises=sessionExercises.filter(s=>s.exId!==exId);
+  renderTrainExerciseList();
+}
+
+function renderTrainExerciseList(){
+  const list=document.getElementById('train-exercise-list');
+  if(!sessionExercises.length){
+    list.innerHTML='<div style="font-size:0.8rem;color:var(--text-soft);font-weight:600;padding:4px 0">Nessun esercizio aggiunto ancora 🌸</div>';
+    return;
+  }
+  list.innerHTML=sessionExercises.map(s=>{
+    const isTime=s.measureType==='time';
+    const inputs=isTime
+      ? `<div class="train-ex-inputs" style="grid-template-columns:1fr 1fr">
+           <div><label>Serie</label><input type="number" id="ex-series-${s.exId}" min="1" max="20" placeholder="es. 3"></div>
+           <div><label>Minuti</label><input type="number" id="ex-min-${s.exId}" min="0" max="60" placeholder="es. 1"></div>
+           <div><label>Secondi</label><input type="number" id="ex-sec-${s.exId}" min="0" max="59" placeholder="es. 30"></div>
+         </div>`
+      : `<div class="train-ex-inputs">
+           <div><label>Serie</label><input type="number" id="ex-series-${s.exId}" min="1" max="50" placeholder="es. 3"></div>
+           <div><label>Ripetizioni</label><input type="number" id="ex-reps-${s.exId}" min="1" max="500" placeholder="es. 20"></div>
+         </div>`;
+    const badge=isTime?'⏱ Tempo':'🔁 Serie × Rip.';
+    return `<div class="train-ex-row">
+      <div class="train-ex-header">
+        <span style="font-size:1.1rem">${isTime?'⏱':'💪'}</span>
+        <span class="train-ex-name">${escHtml(s.name)}</span>
+        <span style="font-size:0.7rem;font-weight:700;color:var(--text-soft)">${badge}</span>
+        <button class="btn btn-danger btn-sm" style="padding:4px 8px;font-size:0.72rem" onclick="removeTrainExercise(${s.exId})">✕</button>
+      </div>
+      ${inputs}
+    </div>`;
+  }).join('');
+}
+function toggleTrainType(){
+  const type=document.querySelector('input[name="train-type"]:checked').value;
+  document.getElementById('casa-fields').style.display=type==='casa'?'block':'none';
+  document.getElementById('istruttore-fields').style.display=type==='istruttore'?'block':'none';
+}
+
+function saveTraining(){
+  const date=document.getElementById('train-date').value;
+  if(!date){showToast('⚠️ Seleziona una data!','#F59E0B');return;}
+  const type=document.querySelector('input[name="train-type"]:checked').value;
+  const note=document.getElementById('train-note').value.trim();
+  const entry={id:Date.now(),date,type,note,ts:new Date().toISOString()};
+
+  if(type==='casa'){
+    if(!sessionExercises.length){showToast('⚠️ Aggiungi almeno un esercizio!','#F59E0B');return;}
+    const exData=[];
+    for(const s of sessionExercises){
+      const isTime=s.measureType==='time';
+      const series=Number(document.getElementById(`ex-series-${s.exId}`)?.value||0);
+      if(!series||series<1){showToast(`⚠️ Inserisci le serie per "${s.name}"!`,'#F59E0B');return;}
+      if(isTime){
+        const min=Number(document.getElementById(`ex-min-${s.exId}`)?.value||0);
+        const sec=Number(document.getElementById(`ex-sec-${s.exId}`)?.value||0);
+        const totalSec=min*60+sec;
+        if(totalSec<1){showToast(`⚠️ Inserisci il tempo per "${s.name}"!`,'#F59E0B');return;}
+        exData.push({exId:s.exId,name:s.name,measureType:'time',series,totalSec});
+      } else {
+        const reps=Number(document.getElementById(`ex-reps-${s.exId}`)?.value||0);
+        if(!reps||reps<1){showToast(`⚠️ Inserisci le ripetizioni per "${s.name}"!`,'#F59E0B');return;}
+        exData.push({exId:s.exId,name:s.name,measureType:'reps',series,reps});
+      }
+    }
+    entry.exercises=exData;
+  } else {
+    const sel=document.getElementById('train-instructor-select').value;
+    if(!sel){showToast(instructors.length?'⚠️ Seleziona un istruttore!':'⚠️ Aggiungi prima un istruttore!','#F59E0B');return;}
+    entry.instructor=sel;
+  }
+
+  trainings.push(entry);
+  save('viola_trainings',trainings);
+  sessionExercises=[];
+  renderTrainExerciseList();
+  document.getElementById('train-note').value='';
+  document.getElementById('train-instructor-select').value='';
+  refreshAll();
+  launchParticles();
+  setTimeout(showDaisy,450);
+}
+
+// ── STATS ─────────────────────────────────────────────────────────
+function calcStats(){
+  const total=trainings.length;
+  const streak=calcStreak();
+  const bestStreak=calcBestStreak();
+  const now=new Date(),ws=new Date(now);
+  ws.setDate(now.getDate()-now.getDay());ws.setHours(0,0,0,0);
+  const thisWeek=trainings.filter(t=>new Date(t.date+'T00:00:00')>=ws).length;
+  // Count unique exercise IDs seen across all sessions
+  const exIds=new Set();
+  trainings.filter(t=>t.exercises).forEach(t=>t.exercises.forEach(e=>exIds.add(e.exId)));
+  const exCount=exIds.size;
+  return{total,streak,bestStreak,thisWeek,exCount};
+}
+
+function calcStreak(){
+  if(!trainings.length)return 0;
+  const dates=[...new Set(trainings.map(t=>t.date))].sort().reverse();
+  const today=toDateStr(new Date());
+  const yesterday=toDateStr(new Date(Date.now()-86400000));
+  if(dates[0]!==today&&dates[0]!==yesterday)return 0;
+  let streak=0,cursor=new Date(dates[0]+'T00:00:00');
+  for(let i=0;i<dates.length;i++){
+    if(dates[i]===toDateStr(cursor)){streak++;cursor=new Date(cursor.getTime()-86400000);}
+    else break;
+  }
+  return streak;
+}
+
+function calcBestStreak(){
+  if(!trainings.length)return 0;
+  const dates=[...new Set(trainings.map(t=>t.date))].sort();
+  if(dates.length===1)return 1;
+  let best=1,cur=1;
+  for(let i=1;i<dates.length;i++){
+    const diff=(new Date(dates[i]+'T00:00:00')-new Date(dates[i-1]+'T00:00:00'))/86400000;
+    if(diff===1){cur++;if(cur>best)best=cur;}else cur=1;
+  }
+  return best;
+}
+
+function toDateStr(d){const pad=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;}
+
+// ── REFRESH ───────────────────────────────────────────────────────
+function refreshAll(){
+  const s=calcStats();
+  document.getElementById('home-streak').textContent=s.streak;
+  document.getElementById('home-total').textContent=s.total;
+  document.getElementById('prog-streak').textContent=s.streak;
+  document.getElementById('prog-total').textContent=s.total;
+  document.getElementById('prog-best').textContent=s.bestStreak;
+  document.getElementById('prog-this-week').textContent=s.thisWeek;
+  document.getElementById('prog-ex-count').textContent=s.exCount;
+  populateProgressExSelect();
+  renderExerciseChart();
+  updateHomeLast();renderBadges(s);renderHistory();
+}
+
+// ── PROGRESS CHART ────────────────────────────────────────────────
+function populateProgressExSelect(){
+  const sel=document.getElementById('prog-ex-select');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">-- Scegli esercizio --</option>';
+  // Show exercises that have at least one session recorded
+  const seen=new Map();
+  trainings.filter(t=>t.exercises).forEach(t=>t.exercises.forEach(e=>{
+    if(!seen.has(String(e.exId)))seen.set(String(e.exId),e.name);
+  }));
+  seen.forEach((name,id)=>{
+    const opt=document.createElement('option');
+    opt.value=id;opt.textContent=name;sel.appendChild(opt);
+  });
+  if([...seen.keys()].includes(cur))sel.value=cur;
+}
+
+function fmtTime(sec){
+  const m=Math.floor(sec/60),s=sec%60;
+  return m>0?(s>0?`${m}m ${s}s`:`${m}m`):`${s}s`;
+}
+
+function renderExerciseChart(){
+  const sel=document.getElementById('prog-ex-select');
+  const exId=sel.value;
+  const el=document.getElementById('abs-chart');
+  const statRow=document.getElementById('ex-stat-row');
+
+  if(!exId){
+    statRow.style.display='none';
+    el.innerHTML='<div style="flex:1;text-align:center;color:var(--text-soft);font-weight:700;font-size:0.85rem;padding:20px 0">Scegli un esercizio 🌸</div>';
+    return;
+  }
+
+  // Gather all entries for this exercise
+  const entries=[];
+  trainings.filter(t=>t.exercises).forEach(t=>{
+    const ex=t.exercises.find(e=>String(e.exId)===exId);
+    if(ex)entries.push({date:t.date,ex});
+  });
+  entries.sort((a,b)=>a.date.localeCompare(b.date));
+
+  if(!entries.length){
+    statRow.style.display='none';
+    el.innerHTML='<div style="flex:1;text-align:center;color:var(--text-soft);font-weight:700;font-size:0.85rem;padding:20px 0">Nessuna sessione ancora 🌸</div>';
+    return;
+  }
+
+  const isTime=entries[0].ex.measureType==='time';
+  const values=entries.map(e=>isTime?e.ex.totalSec:e.ex.reps);
+  const maxVal=Math.max(...values);
+  const avgVal=Math.round(values.reduce((a,b)=>a+b,0)/values.length);
+  const bestVal=Math.max(...values);
+
+  // Stats pills
+  statRow.style.display='flex';
+  document.getElementById('ex-stat-sessions').textContent=entries.length;
+  document.getElementById('ex-stat-best').textContent=isTime?fmtTime(bestVal):bestVal;
+  document.getElementById('ex-stat-best-lbl').textContent=isTime?'Record (tempo)':'Record (rip.)';
+  document.getElementById('ex-stat-avg').textContent=isTime?fmtTime(avgVal):avgVal;
+  document.getElementById('ex-stat-avg-lbl').textContent=isTime?'Media (tempo)':'Media (rip.)';
+
+  // Chart bars — last 10
+  const slice=entries.slice(-10);
+  const sliceVals=slice.map(e=>isTime?e.ex.totalSec:e.ex.reps);
+  const sliceMax=Math.max(...sliceVals)||1;
+  el.innerHTML=slice.map((e,i)=>{
+    const v=sliceVals[i];
+    const h=Math.round((v/sliceMax)*88)+12;
+    const label=isTime?fmtTime(v):v;
+    const d=e.date.slice(5).replace('-','/');
+    return `<div class="chart-bar-wrap">
+      <div style="font-size:0.6rem;font-weight:800;color:var(--viola-dark)">${label}</div>
+      <div class="chart-bar" style="height:${h}px"></div>
+      <div class="chart-bar-label">${d}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── BADGES ────────────────────────────────────────────────────────
+function renderBadges(stats){
+  document.getElementById('badges-grid').innerHTML=BADGES_DEF.map(b=>
+    `<div class="medal ${b.req(stats)?'earned':''}"><div class="medal-icon">${b.icon}</div><div class="medal-label">${b.label}</div></div>`).join('');
+}
+
+// ── HISTORY ───────────────────────────────────────────────────────
+function renderHistory(){
+  const list=document.getElementById('history-list');
+  if(!trainings.length){list.innerHTML=`<div class="empty-state"><div class="empty-icon">🌸</div><p>Nessun allenamento ancora.<br>Inizia subito!</p></div>`;return;}
+  const sorted=[...trainings].sort((a,b)=>{const dc=b.date.localeCompare(a.date);return dc!==0?dc:(b.ts||'').localeCompare(a.ts||'');});
+  list.innerHTML=sorted.map(t=>{
+    const isCasa=t.type==='casa';
+    let detail;
+    if(isCasa&&t.exercises&&t.exercises.length){
+      detail=t.exercises.map(e=>{
+        if(e.measureType==='time') return `${escHtml(e.name)}: ${e.series}×${fmtTime(e.totalSec)}`;
+        return `${escHtml(e.name)}: ${e.series}×${e.reps}`;
+      }).join(' · ');
+      if(t.note)detail+=` · ${escHtml(t.note)}`;
+    } else {
+      detail=isCasa
+        ?`${t.note?escHtml(t.note):''}`
+        :`Con ${escHtml(t.instructor||'?')}${t.note?' · '+escHtml(t.note):''}`;
+    }
+    const pill=isCasa?`<span class="badge-pill badge-casa">🏠 Casa</span>`:`<span class="badge-pill badge-istruttore">✨ Istruttore</span>`;
+    return `<div class="history-item">
+      <div class="history-icon">${isCasa?'🌸':'✨'}</div>
+      <div class="history-info">
+        <div class="history-date">${formatDate(t.date)} ${pill}</div>
+        <div class="history-detail">${detail||'—'}</div>
+      </div>
+      <button class="history-del" onclick="askDeleteSingle(${t.id})" title="Cancella">🍂</button>
+    </div>`;
+  }).join('');
+}
+
+function updateHomeLast(){
+  const card=document.getElementById('home-last-card'),detail=document.getElementById('home-last-detail');
+  if(!trainings.length){card.style.display='none';return;}
+  const last=[...trainings].sort((a,b)=>{const dc=b.date.localeCompare(a.date);return dc!==0?dc:(b.ts||'').localeCompare(a.ts||'');})[0];
+  card.style.display='block';
+  const isCasa=last.type==='casa';
+  let sub;
+  if(isCasa&&last.exercises&&last.exercises.length){
+    sub=last.exercises.map(e=>e.measureType==='time'?`${e.name}: ${e.series}×${fmtTime(e.totalSec)}`:`${e.name}: ${e.series}×${e.reps}`).join(' · ');
+  } else {
+    sub=isCasa?'Allenamento a casa':`Con ${escHtml(last.instructor||'?')}`;
+  }
+  detail.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><div style="font-size:2rem">${isCasa?'🌸':'✨'}</div><div><div style="font-weight:800;color:var(--viola-dark)">${formatDate(last.date)}</div><div style="font-size:0.82rem;color:var(--text-soft);font-weight:600">${sub}</div></div></div>`;
+}
+
+function formatDate(str){
+  const d=new Date(str+'T00:00:00');
+  return `${['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][d.getDay()]} ${d.getDate()} ${['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'][d.getMonth()]} ${d.getFullYear()}`;
+}
+
+// ── DAISY ─────────────────────────────────────────────────────────
+function showDaisy(){
+  document.getElementById('daisy-phrase').textContent=PHRASES[Math.floor(Math.random()*PHRASES.length)];
+  updateDaisyPhoto();
+  document.getElementById('daisy-modal').classList.add('show');
+}
+function closeDaisy(){document.getElementById('daisy-modal').classList.remove('show');}
+
+// ── PARTICLES ─────────────────────────────────────────────────────
+function launchParticles(){
+  const c=document.getElementById('particles-container');c.innerHTML='';
+  const em=['💜','🌸','✨','💫','🌷','⭐','🌺','🌟','💖','🌈','🎀','🌼'];
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  for(let i=0;i<45;i++){
+    const el=document.createElement('div');el.className='particle';
+    const angle=(i/45)*2*Math.PI+Math.random()*0.4;
+    const dist=120+Math.random()*220;
+    el.style.cssText=`left:${cx}px;top:${cy}px;--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist-Math.random()*160}px;--dur:${0.7+Math.random()*0.9}s;`;
+    el.textContent=em[Math.floor(Math.random()*em.length)];
+    c.appendChild(el);
+  }
+  setTimeout(()=>{c.innerHTML='';},2200);
+}
+
+// ── EXPORT / IMPORT ───────────────────────────────────────────────
+function exportData(){
+  const blob=new Blob([JSON.stringify({trainings,instructors,exercises,settings,exported:new Date().toISOString()},null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`viola-allenamenti-${toDateStr(new Date())}.json`;a.click();
+  showToast('🌸 Dati esportati!');
+}
+
+function importData(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(Array.isArray(data.trainings)){trainings=data.trainings;save('viola_trainings',trainings);}
+      if(Array.isArray(data.instructors)){instructors=data.instructors;save('viola_instructors',instructors);}
+      if(Array.isArray(data.exercises)){exercises=data.exercises;save('viola_exercises',exercises);}
+      if(data.settings&&typeof data.settings==='object'){
+        settings=data.settings;save('viola_settings',settings);
+        applySettings();updateDaisyPhoto();
+      }
+      renderExerciseLibList();populateTrainExSelect();
+      renderInstructorList();populateInstructorSelect();refreshAll();
+      showToast('🌷 Dati importati!');
+    }catch{showToast('❌ File non valido!','#EF4444');}
+  };
+  reader.readAsText(file);e.target.value='';
+}
+
+// ── DELETE ALL ────────────────────────────────────────────────────
+function showConfirmDelete(){document.getElementById('confirm-modal').classList.add('show');}
+function closeConfirm(){document.getElementById('confirm-modal').classList.remove('show');}
+function confirmDelete(){trainings=[];save('viola_trainings',trainings);refreshAll();closeConfirm();showToast('🍂 Storico cancellato','#6B7280');}
+
+// ── DELETE SINGLE SESSION ─────────────────────────────────────────
+let _pendingDeleteId=null;
+function askDeleteSingle(id){
+  _pendingDeleteId=id;
+  const t=trainings.find(x=>x.id===id);
+  if(!t)return;
+  const isCasa=t.type==='casa';
+  const label=isCasa?`${t.series} serie • ${t.abs} add.`:`Con ${t.instructor||'?'}`;
+  document.getElementById('confirm-single-text').textContent=
+    `${formatDate(t.date)} — ${label}`;
+  document.getElementById('confirm-single-modal').classList.add('show');
+}
+function closeConfirmSingle(){
+  document.getElementById('confirm-single-modal').classList.remove('show');
+  _pendingDeleteId=null;
+}
+function confirmDeleteSingle(){
+  if(_pendingDeleteId===null)return;
+  trainings=trainings.filter(t=>t.id!==_pendingDeleteId);
+  save('viola_trainings',trainings);
+  refreshAll();
+  closeConfirmSingle();
+  showToast('🍂 Sessione eliminata','#6B7280');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
+let toastTimer=null;
+function showToast(msg,color='#10B981'){
+  const t=document.getElementById('toast');t.textContent=msg;t.style.background=color;t.classList.add('show');
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// ── NAV ───────────────────────────────────────────────────────────
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('nav-'+name).classList.add('active');
+  if(name==='progress'||name==='home')refreshAll();
+  if(name==='settings'){renderInstructorList();renderExerciseLibList();}
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────
+function escHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function escAttr(s){return String(s).replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+
+// ── START ─────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
